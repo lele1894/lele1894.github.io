@@ -253,7 +253,7 @@
         <div class="logo">
             <span>▶</span> YouTube {{ regions }} 热门视频
         </div>
-        <div class="update-time">封面图的播放按钮直接在本页播放，如果不能,就是广告插件拦截，请关闭插件.(还有可能你无法访问)更新时间：{{ current_time }}</div>
+        <div class="update-time">封面图的播放按钮直接在本页播放，如果不能,就是广告插件拦截，请关闭插件.(还有可能你无法访问)数据更新时间：<span id="data-update-time">{{ current_time }}</span>｜当前时间：<span id="live-time">--</span></div>
     </header>
 
     <div class="container">
@@ -369,5 +369,6 @@
             }
         });
     </script>
+    <script src="js/live-time.js"></script>
 </body>
 </html>

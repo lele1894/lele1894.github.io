@@ -154,46 +154,46 @@ def get_trending_videos(api_key, region_code, region_name):
         return sorted(results, key=lambda x: x['播放量'], reverse=True)
         
     except Exception as e:
-        print(f"获取{region_name}视频数据时出错: {str(e)}")
-        return []
+        # 不再静默返回空列表，否则工作流会只提交 index.html 而留下过期的视频页
+        raise RuntimeError(f"获取{region_name}视频数据时出错: {str(e)}") from e
 
 def generate_html(videos, template_path, output_path):
-    """生成HTML报告"""
-    try:
-        with open(template_path, 'r', encoding='utf-8') as f:
-            template_content = f.read()
-            
-        template = Template(template_content)
-        current_time = datetime.now(ZoneInfo("Asia/Shanghai")).strftime('%Y年%m月%d日 %H:%M')
-        
-        html_content = template.render(
-            videos=videos,
-            current_time=current_time,
-            regions=videos[0]['地区'] if videos else '',
-            update_time=current_time
-        )
-        
-        with open(output_path, 'w', encoding='utf-8') as f:
-            f.write(html_content)
-            
-    except Exception as e:
-        print(f"生成HTML报告时出错: {str(e)}")
+    """生成HTML报告，返回写入页面的生成时间"""
+    if not videos:
+        raise RuntimeError("没有可生成的视频数据")
 
-def update_index_html(current_time):
-    """更新index.html中的时间标签"""
+    with open(template_path, 'r', encoding='utf-8') as f:
+        template_content = f.read()
+
+    template = Template(template_content)
+    current_time = datetime.now(ZoneInfo("Asia/Shanghai")).strftime('%Y年%m月%d日 %H:%M')
+
+    html_content = template.render(
+        videos=videos,
+        current_time=current_time,
+        regions=videos[0]['地区'] if videos else '',
+        update_time=current_time
+    )
+
+    with open(output_path, 'w', encoding='utf-8') as f:
+        f.write(html_content)
+
+    return current_time
+
+def update_index_html(update_times):
+    """按实际生成时间更新 index.html 中各链接的时间标签"""
+    import re
     try:
         with open('index.html', 'r', encoding='utf-8') as f:
             content = f.read()
-            
-        # 查找所有包含时间的链接
-        import re
-        pattern = r'title="更新时间: .*?"'
-        content = re.sub(pattern, f'title="更新时间: {current_time}"', content)
-            
+
+        for file_name, current_time in update_times.items():
+            pattern = r"(<a\s+href=['\"]?" + re.escape(file_name) + r"['\"][^>]*title=\")更新时间: [^\"]*(\")"
+            content, count = re.subn(pattern, lambda m: m.group(1) + "更新时间: " + current_time + m.group(2), content)
+            print(f"已更新 index.html 中 {file_name} 的时间标签（{count} 处）")
+
         with open('index.html', 'w', encoding='utf-8') as f:
             f.write(content)
-            
-        print("已更新index.html的时间标签")
     except Exception as e:
         print(f"更新index.html时出错: {str(e)}")
 
@@ -202,28 +202,36 @@ def main():
     if not api_key:
         raise ValueError("未设置YOUTUBE_API_KEY环境变量")
     
-    # 修改时间获取方式
-    current_time = datetime.now(ZoneInfo("Asia/Shanghai")).strftime('%Y年%m月%d日 %H:%M')
-    
     regions = [
         {'code': 'US', 'name': '美国', 'file': 'us.html'},
         {'code': 'HK', 'name': '中国香港', 'file': 'hk.html'},
         {'code': 'TW', 'name': '中国台湾', 'file': 'tw.html'}
     ]
     
-    # 先更新 index.html
-    update_index_html(current_time)
-    
+    update_times = {}
+    failed = []
+
     for region in regions:
         print(f"正在获取{region['name']}地区的热门视频...")
-        videos = get_trending_videos(api_key, region['code'], region['name'])
-        
-        if videos:
+        try:
+            videos = get_trending_videos(api_key, region['code'], region['name'])
+            if not videos:
+                raise RuntimeError(f"未能获取到{region['name']}地区的视频")
+
             print(f"成功获取到 {len(videos)} 个{region['name']}视频")
-            generate_html(videos, 'template.html', region['file'])
-            print(f"已生成 {region['file']}")
-        else:
-            print(f"未能获取到{region['name']}地区的视频")
+            current_time = generate_html(videos, 'template.html', region['file'])
+            update_times[region['file']] = current_time
+            print(f"已生成 {region['file']}（数据更新时间：{current_time}）")
+        except Exception as e:
+            failed.append(region['name'])
+            print(f"更新 {region['file']} 失败: {str(e)}")
+
+    # 只记录实际成功生成的时间，避免页面没更新却把首页提示改成最新时间
+    if update_times:
+        update_index_html(update_times)
+
+    if failed:
+        raise SystemExit(f"以下地区更新失败，请检查 API Key / 配额：{', '.join(failed)}")
 
 if __name__ == '__main__':
     main()
