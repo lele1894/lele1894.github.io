@@ -253,7 +253,7 @@
         <div class="logo">
             <span>▶</span> YouTube {{ regions }} 热门视频
         </div>
-        <div class="update-time">封面图的播放按钮直接在本页播放，如果不能,就是广告插件拦截，请关闭插件.(还有可能你无法访问)数据更新时间：<span id="data-update-time">{{ current_time }}</span>｜当前时间：<span id="live-time">--</span></div>
+        <div class="update-time">封面图的播放按钮直接在本页播放，如果不能,就是广告插件拦截，请关闭插件.(还有可能你无法访问)页面更新时间：<span id="page-update-time">{{ current_time }}</span></div>
     </header>
 
     <div class="container">
@@ -261,7 +261,7 @@
         <a href="{{ video['URL'] }}" class="video-link" target="_blank">
             <article class="video-card">
                 <div class="thumbnail-container">
-                    <img src="{{ video['thumbnail'][0] }}" alt="{{ video['中文标题'] }}" loading="lazy" onerror="this.onerror=null; let urls={{ video['thumbnail']|tojson }}; let currentIndex=urls.indexOf(this.src); if(currentIndex < urls.length-1) { this.src=urls[currentIndex+1]; }">
+                    <img src="{{ video['thumbnail'][0] }}" alt="{{ video['中文标题'] }}" loading="lazy" onerror='this.onerror=null; let urls={{ video['thumbnail']|tojson }}; let currentIndex=urls.indexOf(this.src); if(currentIndex < urls.length-1) { this.src=urls[currentIndex+1]; }'>
                     <div class="duration">{{ video['时长'] }}</div>
                     <div class="play-button" onclick="openVideo('{{ video['URL'].split('=')[1] }}', event)"></div>
                 </div>
@@ -369,6 +369,6 @@
             }
         });
     </script>
-    <script src="js/live-time.js"></script>
+    <script src="js/page-update-time.js"></script>
 </body>
 </html>

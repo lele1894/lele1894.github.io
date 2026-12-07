@@ -2,7 +2,6 @@ from googleapiclient.discovery import build
 from googletrans import Translator
 ts = Translator()
 from datetime import datetime
-import json
 import os
 from jinja2 import Template
 from zoneinfo import ZoneInfo
@@ -10,12 +9,8 @@ import time
 import random
 import warnings
 from concurrent.futures import ThreadPoolExecutor
-import threading
 
 warnings.filterwarnings('ignore')
-
-print_lock = threading.Lock()
-result_lock = threading.Lock()
 
 def translate_text(text, max_retries=3):
     """使用googletrans翻译文本"""
@@ -132,7 +127,7 @@ def get_trending_videos(api_key, region_code, region_name):
             part='snippet,contentDetails,statistics',
             chart='mostPopular',
             regionCode=region_code,
-            maxResults=25  # 每个地区获取50个视频
+            maxResults=25  # 每个地区获取 25 个视频
         )
         
         response = request.execute()

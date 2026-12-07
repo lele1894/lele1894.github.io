@@ -1,9 +1,9 @@
-// 让页面标题和顶部提示中的当前时间自动刷新（北京时间）
+// 用页面的最后修改时间（即文件推送到服务器的时间）更新标题和顶部提示
 (function () {
     'use strict';
 
     var baseTitle = document.title.replace(/\s+-\s+\d{4}年.*$/, '');
-    var liveEl = document.getElementById('live-time');
+    var timeEl = document.getElementById('page-update-time');
 
     function formatShanghaiTime(date) {
         var parts = new Intl.DateTimeFormat('zh-CN', {
@@ -25,14 +25,14 @@
             values.hour + ':' + values.minute;
     }
 
-    function refreshTime() {
-        var now = formatShanghaiTime(new Date());
-        document.title = baseTitle + ' - ' + now;
-        if (liveEl) {
-            liveEl.textContent = now;
-        }
+    var lastModified = new Date(document.lastModified);
+    if (isNaN(lastModified.getTime())) {
+        return; // 保留模板中写入的时间作为兜底
     }
 
-    refreshTime();
-    setInterval(refreshTime, 30000);
+    var timeText = formatShanghaiTime(lastModified);
+    document.title = baseTitle + ' - ' + timeText;
+    if (timeEl) {
+        timeEl.textContent = timeText;
+    }
 })();
