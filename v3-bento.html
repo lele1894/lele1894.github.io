@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lele1894 · 工作台</title>
+<meta name="description" content="lele1894 的个人工作台：YouTube 地区热门、视频平台与在线工具快捷入口。">
+<link rel="shortcut icon" href="/favicon.ico">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1060656781564574" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#0e1110;--tile:#171c1a;--tile2:#1c231f;--line:rgba(255,255,255,.09);
+    --text:#f1f5ef;--muted:#9aa69b;--dim:#6a776c;
+    --lime:#c6f24e;--amber:#ffb454;--teal:#5ee3c0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0 26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:-.01em}
+  .brand i{width:28px;height:28px;border-radius:8px;background:var(--lime);display:grid;place-items:center;color:#0e1110;font-style:normal;font-weight:900;font-size:15px}
+  .topnav{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+  .topnav a:hover{color:var(--lime)}
+  .pill{padding:8px 15px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .pill:hover{border-color:var(--lime);color:var(--lime)}
+
+  .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;padding-bottom:40px}
+  .tile{position:relative;overflow:hidden;background:var(--tile);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .2s,border-color .2s,background .2s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(198,242,78,.4);background:var(--tile2)}
+  .label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+  .tile h2{margin:10px 0 6px;font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .tile h3{margin:8px 0 4px;font-size:17px;font-weight:800}
+  .tile p{margin:0;font-size:13px;color:var(--muted)}
+
+  .hero{grid-column:span 8;min-height:236px;background:
+    radial-gradient(420px 260px at 90% 10%,rgba(198,242,78,.16),transparent 65%),
+    radial-gradient(320px 240px at 20% 100%,rgba(94,227,192,.10),transparent 70%),var(--tile)}
+  .hero h2{font-size:clamp(30px,4vw,46px);max-width:560px}
+  .hero h2 em{font-style:normal;color:var(--lime)}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .mini{padding:8px 14px;border-radius:9px;font-size:12px;font-weight:700;background:rgba(198,242,78,.12);border:1px solid rgba(198,242,78,.28);color:var(--lime)}
+  .mini:hover{background:var(--lime);color:#0e1110}
+  .mini.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
+  .mini.ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:var(--line)}
+
+  .clock{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;background:
+    radial-gradient(280px 180px at 100% 0%,rgba(255,180,84,.14),transparent 70%),var(--tile)}
+  .time{font-size:clamp(30px,3.6vw,44px);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--amber)}
+  .date{font-size:13px;color:var(--muted);margin-top:2px}
+
+  .region{grid-column:span 4;min-height:164px}
+  .region:nth-of-type(3){background:linear-gradient(145deg,rgba(198,242,78,.09),transparent 60%),var(--tile)}
+  .region:nth-of-type(4){background:linear-gradient(145deg,rgba(94,227,192,.09),transparent 60%),var(--tile)}
+  .region:nth-of-type(5){background:linear-gradient(145deg,rgba(255,180,84,.09),transparent 60%),var(--tile)}
+  .region .stamp{font-size:11px;color:var(--muted);margin-top:12px}
+  .region .go{position:absolute;right:20px;bottom:20px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--lime);font-weight:800}
+  .tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--lime);background:rgba(198,242,78,.12);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+
+  .tool-section{grid-column:span 12;padding:0;border:0;background:transparent}
+  .tool-section .label{display:block;margin:12px 0 14px}
+  .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .tool{display:flex;align-items:center;gap:11px;padding:15px;border-radius:14px;background:var(--tile);border:1px solid var(--line);transition:.2s}
+  .tool:hover{transform:translateY(-3px);border-color:rgba(94,227,192,.5);background:var(--tile2)}
+  .tool .k{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:900;background:rgba(198,242,78,.12);color:var(--lime)}
+  .tool:nth-child(3n) .k{background:rgba(94,227,192,.12);color:var(--teal)}
+  .tool:nth-child(4n) .k{background:rgba(255,180,84,.12);color:var(--amber)}
+  .tool strong{display:block;font-size:13px;line-height:1.35}
+  .tool small{display:block;font-size:11px;color:var(--dim);margin-top:1px}
+
+  .platforms{grid-column:span 5}
+  .about{grid-column:span 4}
+  .contact{grid-column:span 3;background:linear-gradient(145deg,rgba(198,242,78,.14),transparent 70%),var(--tile)}
+  .list{display:flex;flex-direction:column;gap:2px;margin-top:12px}
+  .list a{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .list a:last-child{border-bottom:0}
+  .list a:hover{color:var(--lime)}
+  .contact .big{display:block;margin-top:16px;font-size:20px;font-weight:900;color:var(--lime);font-variant-numeric:tabular-nums}
+  .contact .note{font-size:12px;color:var(--muted);margin-top:6px}
+
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--dim);font-size:12px}
+  .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .foot a{color:var(--muted)}.foot a:hover{color:var(--lime)}
+  @media(max-width:980px){.hero,.clock,.region,.platforms,.about,.contact{grid-column:span 12}.tool-grid{grid-template-columns:repeat(2,1fr)}.topnav{display:none}}
+  @media(max-width:560px){.wrap{width:calc(100% - 28px)}.tool-grid{grid-template-columns:1fr}.bento{gap:10px}.tile{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="index.html"><i>L</i>lele1894</a>
+    <nav class="topnav" aria-label="主导航"><a href="#trending">热门榜单</a><a href="#tools">工具箱</a><a href="#more">视频平台 / 关于</a></nav>
+    <a class="pill" href="tencent://message/?uin=273356663&Site=Sambow&Menu=yes">QQ 273356663 ↗</a>
+  </div>
+
+  <main class="bento">
+    <div class="tile hero">
+      <span class="label">Personal Dashboard</span>
+      <h2>热门与工具，<em>一屏直达</em>。</h2>
+      <p>YouTube 三地热门榜单每日自动更新，另有 11 个自用在线工具随时可用。</p>
+      <div class="hero-actions">
+        <a class="mini" href="us.html">美国热门 ↗</a>
+        <a class="mini" href="hk.html">中国香港热门 ↗</a>
+        <a class="mini" href="tw.html">中国台湾热门 ↗</a>
+        <a class="mini ghost" href="#tools">工具箱 ↓</a>
+      </div>
+    </div>
+
+    <div class="tile clock">
+      <span class="label">Local Time</span>
+      <div><div class="time" id="clock">--:--:--</div><div class="date" id="date">----</div></div>
+      <p>每天打开的第一个入口</p>
+    </div>
+
+    <div id="trending" style="display:contents"></div>
+    <a href="us.html" class="tile region" title="更新时间: 2026年12月27日 07:14">
+      <span class="tag">US</span><h3>美国热门</h3><div class="stamp">更新于 2026年12月27日 07:14</div><span class="go">↗</span>
+    </a>
+    <a href="hk.html" class="tile region" title="更新时间: 2026年12月27日 07:15">
+      <span class="tag">HK · CHINA</span><h3>中国香港热门</h3><div class="stamp">更新于 2026年12月27日 07:15</div><span class="go">↗</span>
+    </a>
+    <a href="tw.html" class="tile region" title="更新时间: 2026年12月27日 07:15">
+      <span class="tag">TW · CHINA</span><h3>中国台湾热门</h3><div class="stamp">更新于 2026年12月27日 07:15</div><span class="go">↗</span>
+    </a>
+
+    <div class="tool-section" id="tools">
+      <span class="label">02 / TOOLBOX · 自用工具箱</span>
+      <div class="tool-grid">
+        <a class="tool" href="https://music.lele1894.ccwu.cc/" target="_blank" rel="noopener"><span class="k">♪</span><span><strong>在线音乐播放器</strong><small>听歌</small></span></a>
+        <a class="tool" href="/play.html" target="_blank" rel="noopener"><span class="k">▶</span><span><strong>M3U8 广告过滤播放</strong><small>视频播放</small></span></a>
+        <a class="tool" href="/sjtp.html" target="_blank" rel="noopener"><span class="k">✦</span><span><strong>随机搜图</strong><small>点一次换一图</small></span></a>
+        <a class="tool" href="/pexels-search.html" target="_blank" rel="noopener"><span class="k">▣</span><span><strong>素材搜索</strong><small>Pexels 图库</small></span></a>
+        <a class="tool" href="/gif" target="_blank" rel="noopener"><span class="k">GIF</span><span><strong>GIF 编辑器</strong><small>动图制作</small></span></a>
+        <a class="tool" href="/spcl" target="_blank" rel="noopener"><span class="k">✂</span><span><strong>自动剪辑</strong><small>视频处理</small></span></a>
+        <a class="tool" href="https://tu.lele1894.ccwu.cc/" target="_blank" rel="noopener"><span class="k">↑</span><span><strong>图床</strong><small>图片 5M 以内</small></span></a>
+        <a class="tool" href="/300" target="_blank" rel="noopener"><span class="k">诗</span><span><strong>古诗</strong><small>学习</small></span></a>
+        <a class="tool" href="http://yinjie.hanyupinyin.cn/" target="_blank" rel="noopener"><span class="k">拼</span><span><strong>拼音点读</strong><small>语文学习</small></span></a>
+        <a class="tool" href="/time.html" target="_blank" rel="noopener"><span class="k">◷</span><span><strong>桌面时间</strong><small>时钟</small></span></a>
+        <a class="tool" href="/map.html" target="_blank" rel="noopener"><span class="k">⌖</span><span><strong>图片 GPS 标注</strong><small>提取定位到地图</small></span></a>
+      </div>
+    </div>
+
+    <div class="tile platforms" id="more">
+      <span class="label">03 / VIDEO PLATFORMS</span><h3>视频平台</h3>
+      <div class="list">
+        <a href="https://space.bilibili.com/10861498" target="_blank" rel="noopener">哔哩哔哩 <span>↗</span></a>
+        <a href="https://www.ixigua.com/home/4149193840" target="_blank" rel="noopener">西瓜视频 <span>↗</span></a>
+        <a href="https://www.youtube.com/channel/UCk9WQ2-2WiU1psNd0iOiw2Q" target="_blank" rel="noopener">YouTube 频道 <span>↗</span></a>
+      </div>
+    </div>
+    <div class="tile about">
+      <span class="label">04 / ABOUT</span><h3>关于我</h3>
+      <div class="list">
+        <a href="https://github.com/lele1894/" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+        <a href="https://gitlab.com/lele1894/" target="_blank" rel="noopener">GitLab <span>↗</span></a>
+        <a href="https://huggingface.co/lele1894" target="_blank" rel="noopener">Hugging Face <span>↗</span></a>
+        <a href="https://lele1894.blogspot.com/" target="_blank" rel="noopener">blogspot 博客 <span>↗</span></a>
+        <a href="https://greasyfork.org/en/users/859137-le-jin" target="_blank" rel="noopener">我的油猴脚本 <span>↗</span></a>
+        <a href="https://lele1894.taobao.com" target="_blank" rel="noopener">淘宝店 <span>↗</span></a>
+      </div>
+    </div>
+    <div class="tile contact">
+      <span class="label">05 / CONTACT</span><h3>找我聊聊</h3>
+      <a class="big" href="tencent://message/?uin=273356663&Site=Sambow&Menu=yes">QQ 273356663 ↗</a>
+      <div class="note">合作、交流或只是打个招呼都欢迎</div>
+    </div>
+  </main>
+
+  <footer><div class="foot">
+    <span>lele1894 · 个人工作台 · <a href="https://github.com/lele1894/lele1894.github.io" target="_blank" rel="noopener">源码 ↗</a></span>
+    <span>热门榜单由 GitHub Actions 定时更新</span>
+  </div></footer>
+</div>
+<script>
+  (function(){var t=document.getElementById('clock'),d=document.getElementById('date');function tick(){var n=new Date();t.textContent=n.toLocaleTimeString('zh-CN',{hour12:false});d.textContent=n.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'});}tick();setInterval(tick,1000);})();
+</script>
+</body>
+</html>

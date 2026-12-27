@@ -139,6 +139,14 @@ img {
 	display: block
 }
 
+.header .logo_link {
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: .02em;
+	line-height: 50px;
+	color: #fff
+}
+
 .header .nav_box {
 	float: right;
 	position: relative
